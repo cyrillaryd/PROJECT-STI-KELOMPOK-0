@@ -11,6 +11,10 @@ interface HeaderProps {
   filteredCount: number;
   totalCount: number;
   onOpenAI: () => void;
+  dataSource: 'live' | 'local';
+  syncing: boolean;
+  lastSyncedAt: string | null;
+  onSyncSheet: () => void;
 }
 
 const TABS: { id: PageId; label: string }[] = [
@@ -28,6 +32,10 @@ export const Header: React.FC<HeaderProps> = ({
   filteredCount,
   totalCount,
   onOpenAI,
+  dataSource,
+  syncing,
+  lastSyncedAt,
+  onSyncSheet,
 }) => {
   return (
     <header className="sticky top-0 z-30 bg-surface-card border-b border-outline-variant shadow-sm">
@@ -97,7 +105,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Filter Bar: Tahun, Segmen Pasar, Kategori Produk + Reset Filter */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-outline-variant">
-          <div className="flex items-center gap-2 text-on-surface-variant">
+          <div className="flex flex-wrap items-center gap-2 text-on-surface-variant">
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               filter_alt
             </span>
@@ -107,6 +115,41 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="px-2.5 py-0.5 rounded-full bg-surface-subtle border border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums">
               {filteredCount} / {totalCount} obs
             </span>
+            <button
+              type="button"
+              onClick={onSyncSheet}
+              disabled={syncing}
+              title={
+                lastSyncedAt
+                  ? `Terakhir sinkron dari Google Sheets: ${lastSyncedAt}`
+                  : 'Sinkronkan data terbaru dari Google Sheets'
+              }
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-mono text-[11px] transition-colors duration-state-change ${
+                dataSource === 'live'
+                  ? 'bg-deep-olive-tint text-deep-olive border-deep-olive/30 hover:bg-primary-container'
+                  : 'bg-surface-subtle text-on-surface-variant border-outline-variant hover:text-on-surface'
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  syncing
+                    ? 'bg-warm-ochre animate-pulse'
+                    : dataSource === 'live'
+                      ? 'bg-deep-olive'
+                      : 'bg-outline'
+                }`}
+              />
+              <span>
+                {syncing
+                  ? 'Menyinkronkan...'
+                  : dataSource === 'live'
+                    ? `Sheets Live${lastSyncedAt ? ` • ${lastSyncedAt}` : ''}`
+                    : 'Snapshot Lokal'}
+              </span>
+              <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
+                sync
+              </span>
+            </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

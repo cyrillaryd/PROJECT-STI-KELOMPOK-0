@@ -76,6 +76,18 @@ project-sti-kelompok0/
 
 ---
 
+## Otomatisasi End-to-End (Auto-Sync Pipeline)
+
+Repositori ini mendukung pembaruan otomatis dari **Data Raw → K-Means/PCA → Google Sheets → Dashboard Vercel**:
+
+1. **Dashboard Live-Sync dari Google Sheets (`dashboard/api/sheet-data.ts`)**:
+   - Setiap kali dashboard dibuka atau tombol **Sheets Live / Sinkronkan** diklik, aplikasi mengambil data CSV terbaru langsung dari Google Sheets Hasil Cluster (cache 60 detik di Vercel Edge, dengan fallback ke snapshot lokal jika offline).
+2. **Auto-Clustering CI/CD (`.github/workflows/auto-clustering-sync.yml` & `scripts/run_clustering_pipeline.py`)**:
+   - Berjalan otomatis setiap ada perubahan di `data/raw/`, setiap hari pukul **08:00 WIB**, atau manual lewat tombol **Run workflow** di tab *GitHub Actions*.
+   - Menjalankan ulang `StandardScaler → K-Means (k=4) → PCA 2D`, memperbarui `data/processed/*.csv` & `.xlsx`, dan (jika `GOOGLE_SERVICE_ACCOUNT_JSON` ditambahkan di *GitHub Repo Secrets* + email service account diberi akses *Editor* di Google Sheets) langsung memperbarui Google Sheets Hasil Cluster secara otomatis.
+
+---
+
 ## Menjalankan Dashboard Secara Lokal
 
 ```bash

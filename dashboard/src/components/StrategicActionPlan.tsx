@@ -1,14 +1,16 @@
 import React, { useMemo } from 'react';
-import { CLUSTERS, DATA, STRATEGY_PLAYBOOKS } from '../data/ecommerceData';
-import type { ClusterId } from '../types';
+import { CLUSTERS, STRATEGY_PLAYBOOKS } from '../data/ecommerceData';
+import type { ClusterId, Observation } from '../types';
 
 interface StrategicActionPlanProps {
+  allData: Observation[];
   activeSegment: ClusterId;
   onSelectSegment: (cid: ClusterId) => void;
   onAskAIAboutSegment: (cid: ClusterId) => void;
 }
 
 export const StrategicActionPlan: React.FC<StrategicActionPlanProps> = ({
+  allData,
   activeSegment,
   onSelectSegment,
   onAskAIAboutSegment,
@@ -16,14 +18,15 @@ export const StrategicActionPlan: React.FC<StrategicActionPlanProps> = ({
   const segmentStats = useMemo(() => {
     return ([0, 1, 2, 3] as ClusterId[]).map((cid) => {
       const cl = CLUSTERS[cid];
-      const rows = DATA.filter((d) => d.cluster === cid);
-      const avgRev = rows.reduce((s, d) => s + d.revenue, 0) / rows.length;
-      const avgGrowth = rows.reduce((s, d) => s + d.growth, 0) / rows.length;
-      const avgArpu = rows.reduce((s, d) => s + d.arpu, 0) / rows.length;
-      const avgPen = rows.reduce((s, d) => s + d.penetration, 0) / rows.length;
+      const rows = allData.filter((d) => d.cluster === cid);
+      const n = Math.max(1, rows.length);
+      const avgRev = rows.reduce((s, d) => s + d.revenue, 0) / n;
+      const avgGrowth = rows.reduce((s, d) => s + d.growth, 0) / n;
+      const avgArpu = rows.reduce((s, d) => s + d.arpu, 0) / n;
+      const avgPen = rows.reduce((s, d) => s + d.penetration, 0) / n;
       return { cid, cl, avgRev, avgGrowth, avgArpu, avgPen };
     });
-  }, []);
+  }, [allData]);
 
   const playbook = STRATEGY_PLAYBOOKS[activeSegment];
   const activeCluster = CLUSTERS[activeSegment];

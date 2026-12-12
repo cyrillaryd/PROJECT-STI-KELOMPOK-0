@@ -17,16 +17,40 @@ export const ClusterPCA: React.FC<ClusterPCAProps> = ({
   onShowTooltip,
   onHideTooltip,
 }) => {
-  // 1. PCA Scatter Geometry
+  // 1. PCA Scatter Geometry (dynamic bounds to accommodate live Google Sheets updates)
   const pcaW = 620;
   const pcaH = 340;
   const pcaPad = { top: 20, right: 24, bottom: 44, left: 52 };
   const pcaPlotW = pcaW - pcaPad.left - pcaPad.right;
   const pcaPlotH = pcaH - pcaPad.top - pcaPad.bottom;
-  const xMin = -2.4;
-  const xMax = 3.4;
-  const yMin = -2.6;
-  const yMax = 2.4;
+
+  const { xMin, xMax, yMin, yMax, xTicks, yTicks } = useMemo(() => {
+    const xs = data.map((d) => d.pca1);
+    const ys = data.map((d) => d.pca2);
+    const minX = xs.length ? Math.floor(Math.min(-2, ...xs)) - 0.5 : -2.4;
+    const maxX = xs.length ? Math.ceil(Math.max(3, ...xs)) + 0.5 : 3.4;
+    const minY = ys.length ? Math.floor(Math.min(-2, ...ys)) - 0.5 : -2.6;
+    const maxY = ys.length ? Math.ceil(Math.max(2, ...ys)) + 0.5 : 2.4;
+
+    const makeTicks = (lo: number, hi: number) => {
+      const start = Math.ceil(lo);
+      const end = Math.floor(hi);
+      const step = end - start > 8 ? 2 : 1;
+      const arr: number[] = [];
+      for (let v = start; v <= end; v += step) arr.push(v);
+      return arr;
+    };
+
+    return {
+      xMin: minX,
+      xMax: maxX,
+      yMin: minY,
+      yMax: maxY,
+      xTicks: makeTicks(minX, maxX),
+      yTicks: makeTicks(minY, maxY),
+    };
+  }, [data]);
+
   const xScale = (v: number) => pcaPad.left + ((v - xMin) / (xMax - xMin)) * pcaPlotW;
   const yScale = (v: number) => pcaPad.top + pcaPlotH - ((v - yMin) / (yMax - yMin)) * pcaPlotH;
 
@@ -65,7 +89,9 @@ export const ClusterPCA: React.FC<ClusterPCAProps> = ({
       return { cluster: CLUSTERS[cid], rev, growth, count: rows.length };
     });
     const maxRev = Math.max(10, Math.ceil(Math.max(...stats.map((s) => s.rev)) / 10) * 10);
-    return { stats, maxRev, maxGrowth: 30 };
+    const rawMaxGr = Math.max(30, ...stats.map((s) => s.growth));
+    const maxGrowth = Math.ceil(rawMaxGr / 10) * 10;
+    return { stats, maxRev, maxGrowth };
   }, [data]);
 
   const dualW = 540;
@@ -142,7 +168,7 @@ export const ClusterPCA: React.FC<ClusterPCAProps> = ({
               aria-label="Plot Sebaran Klaster PCA 2D"
             >
               {/* Vertical Gridlines */}
-              {[-2, -1, 0, 1, 2, 3].map((xv) => {
+              {xTicks.map((xv) => {
                 const x = xScale(xv);
                 return (
                   <g key={`x-${xv}`}>
@@ -169,7 +195,7 @@ export const ClusterPCA: React.FC<ClusterPCAProps> = ({
               })}
 
               {/* Horizontal Gridlines */}
-              {[-2, -1, 0, 1, 2].map((yv) => {
+              {yTicks.map((yv) => {
                 const y = yScale(yv);
                 return (
                   <g key={`y-${yv}`}>

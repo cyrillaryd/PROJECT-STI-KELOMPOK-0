@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AIAnalystDrawer } from './components/AIAnalystDrawer';
 import { ClusterPCA } from './components/ClusterPCA';
 import { Header } from './components/Header';
@@ -6,10 +6,16 @@ import { MarketOverview } from './components/MarketOverview';
 import { StrategicActionPlan } from './components/StrategicActionPlan';
 import { Tooltip } from './components/Tooltip';
 import { CLUSTERS, DATA } from './data/ecommerceData';
-import type { ClusterId, DashboardFilters, PageId, TooltipState } from './types';
+import { fetchLiveSheetData } from './services/sheetDataService';
+import type { ClusterId, DashboardFilters, Observation, PageId, TooltipState } from './types';
 
 export function App() {
   const [activePage, setActivePage] = useState<PageId>(1);
+  const [dataset, setDataset] = useState<Observation[]>(DATA);
+  const [dataSource, setDataSource] = useState<'live' | 'local'>('local');
+  const [syncing, setSyncing] = useState(false);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+
   const [filters, setFilters] = useState<DashboardFilters>({
     year: 'all',
     segment: 'all',
@@ -28,14 +34,39 @@ export function App() {
     content: null,
   });
 
+  const syncFromGoogleSheets = useCallback(async () => {
+    setSyncing(true);
+    try {
+      const { observations } = await fetchLiveSheetData();
+      if (observations.length > 0) {
+        setDataset(observations);
+        setDataSource('live');
+        setLastSyncedAt(
+          new Date().toLocaleTimeString('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+          })
+        );
+      }
+    } catch {
+      // Keep current dataset (graceful offline fallback)
+    } finally {
+      setSyncing(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void syncFromGoogleSheets();
+  }, [syncFromGoogleSheets]);
+
   const filteredData = useMemo(() => {
-    return DATA.filter((d) => {
+    return dataset.filter((d) => {
       if (filters.year !== 'all' && d.year !== Number(filters.year)) return false;
       if (filters.segment !== 'all' && d.cluster !== Number(filters.segment)) return false;
       if (filters.category !== 'all' && d.category !== filters.category) return false;
       return true;
     });
-  }, [filters]);
+  }, [dataset, filters]);
 
   const handleChangeFilter = useCallback((key: keyof DashboardFilters, value: string) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
@@ -85,8 +116,12 @@ export function App() {
         onChangeFilter={handleChangeFilter}
         onResetFilters={handleResetFilters}
         filteredCount={filteredData.length}
-        totalCount={DATA.length}
+        totalCount={dataset.length}
         onOpenAI={() => setAiOpen(true)}
+        dataSource={dataSource}
+        syncing={syncing}
+        lastSyncedAt={lastSyncedAt}
+        onSyncSheet={() => void syncFromGoogleSheets()}
       />
 
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-6 lg:px-8 py-7">
@@ -114,6 +149,7 @@ export function App() {
 
         {activePage === 3 && (
           <StrategicActionPlan
+            allData={dataset}
             activeSegment={activeStrategySegment}
             onSelectSegment={setActiveStrategySegment}
             onAskAIAboutSegment={handleAskAIAboutSegment}
