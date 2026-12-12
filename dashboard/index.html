@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dasbor Klasterisasi E-Commerce Strategis (2020–2024)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'primary': '#4A5D4E',
+              'on-primary': '#FFFFFF',
+              'primary-container': '#E1EBE3',
+              'on-primary-container': '#162419',
+              'surface': '#F6F3EC',
+              'on-surface': '#2B2623',
+              'surface-card': '#FFFFFF',
+              'on-surface-card': '#2B2623',
+              'surface-subtle': '#F3F0E9',
+              'on-surface-subtle': '#2B2623',
+              'on-surface-variant': '#6E655F',
+              'outline': '#C9C1B4',
+              'outline-variant': '#E4DDD0',
+              'deep-olive': '#4A5D4E',
+              'on-deep-olive': '#FFFFFF',
+              'deep-olive-tint': '#E8EFE9',
+              'warm-sage': '#7D9382',
+              'on-warm-sage': '#141D16',
+              'warm-sage-tint': '#EDF2EE',
+              'terracotta': '#C06C52',
+              'on-terracotta': '#261009',
+              'terracotta-tint': '#F9ECE8',
+              'warm-ochre': '#C9974C',
+              'on-warm-ochre': '#291800',
+              'warm-ochre-tint': '#FAF1E2',
+              'success': '#3F6247',
+              'on-success': '#FFFFFF',
+              'warning': '#9B6F27',
+              'on-warning': '#070707',
+              'error': '#BA1A1A',
+              'on-error': '#FFFFFF',
+            },
+            borderRadius: {
+              'sm': '6px',
+              'DEFAULT': '8px',
+              'md': '10px',
+              'card': '14px',
+              'lg': '14px',
+              'xl': '18px',
+              'full': '9999px',
+            },
+            spacing: {
+              'gutter-xs': '4px',
+              'gutter-sm': '8px',
+              'gutter-md': '16px',
+              'gutter-lg': '20px',
+              'gutter-xl': '24px',
+              'section': '28px',
+              'page-margin': '32px',
+            },
+            fontFamily: {
+              'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+              'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+              'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+              'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+              'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+              'mono': ['"Spline Sans Mono"', 'monospace'],
+            },
+            fontSize: {
+              'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+              'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+              'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.35px', fontWeight: '700' }],
+              'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+              'title-md': ['15px', { lineHeight: '21px', letterSpacing: '-0.1px', fontWeight: '600' }],
+              'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+              'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+              'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+              'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+              'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            },
+            transitionDuration: {
+              'state-change': '120ms',
+              'page-enter': '220ms',
+              'chart-hover': '150ms',
+            },
+            transitionTimingFunction: {
+              'state-change': 'ease-out',
+              'page-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+              'chart-hover': 'ease-out',
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      @keyframes pageFadeSlide {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .page-panel-active {
+        animation: pageFadeSlide 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+      }
+      .chart-tooltip {
+        pointer-events: none;
+        transition: opacity 120ms ease-out, transform 120ms ease-out;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased selection:bg-deep-olive-tint selection:text-deep-olive">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
