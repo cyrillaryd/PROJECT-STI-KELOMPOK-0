@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
             <div>
               <h1 className="font-headline text-headline-lg text-on-surface tracking-tight text-balance">
-                Dasbor Klasterisasi E-Commerce Strategis (2020–2024)
+                Dasbor Klasterisasi E-Commerce Strategis (2020–2025)
               </h1>
               <p className="font-body text-body-sm text-on-surface-variant mt-0.5">
                 Klasterisasi K-Means &amp; Segmentasi Pasar PCA • 13 Kategori Produk
@@ -161,7 +161,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onChange={(e) => onChangeFilter('year', e.target.value)}
                 className="rounded bg-surface-card text-on-surface border border-outline-variant px-3 py-1.5 pr-8 font-body text-body-sm transition-colors duration-state-change focus:border-primary focus:ring-1 focus:ring-primary/30"
               >
-                <option value="all">Semua Tahun (2020–2024)</option>
+                <option value="all">Semua Tahun (2020–2025)</option>
                 {YEARS.map((yr) => (
                   <option key={yr} value={String(yr)}>
                     {yr}
