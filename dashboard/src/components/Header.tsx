@@ -121,8 +121,8 @@ export const Header: React.FC<HeaderProps> = ({
               disabled={syncing}
               title={
                 lastSyncedAt
-                  ? `Terakhir sinkron dari Google Sheets: ${lastSyncedAt}`
-                  : 'Sinkronkan data terbaru dari Google Sheets'
+                  ? `Terakhir sinkron dari GitHub: ${lastSyncedAt}`
+                  : 'Sinkronkan data terbaru dari GitHub'
               }
               className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-mono text-[11px] transition-colors duration-state-change ${
                 dataSource === 'live'
@@ -143,7 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
                 {syncing
                   ? 'Menyinkronkan...'
                   : dataSource === 'live'
-                    ? `Sheets Live${lastSyncedAt ? ` • ${lastSyncedAt}` : ''}`
+                    ? `GitHub Live${lastSyncedAt ? ` • ${lastSyncedAt}` : ''}`
                     : 'Snapshot Lokal'}
               </span>
               <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
