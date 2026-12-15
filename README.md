@@ -1,9 +1,9 @@
 # Dasbor Klasterisasi E-Commerce Strategis (2020–2024) — Project STI Kelompok 0
 
-[[https://img.shields.io/badge/Live%20Dashboard-Vercel-000000?logo=vercel]](https://project-sti-kelompok0.vercel.app/)
-[[https://colab.research.google.com/assets/colab-badge.svg]](https://colab.research.google.com/drive/1ChTXA1PkwbQe0ijPYEeypssXMq35Pqqb?usp=sharing)
-[[https://img.shields.io/badge/Project%20Management-Miro%20Board-FFD02F?logo=miro&logoColor=black]](https://miro.com/app/board/uXjVEGf667k=/?share_link_id=306611521155)
-[[https://img.shields.io/badge/Data%20Cluster-Google%20Sheets-34A853?logo=googlesheets&logoColor=white]](https://docs.google.com/spreadsheets/d/1mJquE4jiRNQF1cacqekqMwz58WEZefT9dequOwY8AvI/edit?usp=sharing)
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Vercel-000000?logo=vercel)](https://project-sti-kelompok0.vercel.app/)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ChTXA1PkwbQe0ijPYEeypssXMq35Pqqb?usp=sharing)
+[![Project Management](https://img.shields.io/badge/Project%20Management-Miro%20Board-FFD02F?logo=miro&logoColor=black)](https://miro.com/app/board/uXjVEGf667k=/?share_link_id=306611521155)
+[![Data Hasil Cluster](https://img.shields.io/badge/Data%20Cluster-Google%20Sheets-34A853?logo=googlesheets&logoColor=white)](https://docs.google.com/spreadsheets/d/1mJquE4jiRNQF1cacqekqMwz58WEZefT9dequOwY8AvI/edit?usp=sharing)
 
 Repositori terpadu **Project STI — Kelompok 0** (*Final Exam Project* mata kuliah **IT255102 — Sistem dan Teknologi Informasi (A)**) untuk proyek analitik strategis pasar e-commerce (2020–2024) berbasis **K-Means Clustering (`k = 4`)**, **Principal Component Analysis (PCA 2D)**, dan **Dashboard Interaktif AI Studio + Gemini 2.5 Flash** yang telah dideploy ke Vercel.
 
@@ -84,6 +84,14 @@ project-sti-kelompok0/
 | **Klaster 1** | **Segmen 2 — Berkembang Stabil** | Edukasi konten, bundel starter-kit, ekspansi penetrasi suburban/Tier-2 |
 | **Klaster 2** | **Segmen 3 — ARPU Tinggi & Pertumbuhan Cepat** | Pembiayaan 0%, proteksi layanan premium, pengiriman white-glove |
 | **Klaster 3** | **Segmen 4 — Penetrasi Tinggi, ARPU Rendah** | Auto-replenishment, batas minimum belanja gratis ongkir, otomatisasi parcel |
+
+---
+
+## Live Sync Google Sheets → Dashboard Vercel
+
+Dashboard ini terhubung langsung ke **Google Sheets Hasil Cluster** melalui `dashboard/api/sheet-data.ts` dan `dashboard/src/services/sheetDataService.ts`:
+- Setiap kali dashboard dibuka atau tombol **Sheets Live / Sinkronkan** diklik, aplikasi otomatis mengambil data CSV terbaru dari Google Sheets Hasil Cluster (cache 60 detik di Vercel Edge, dengan fallback ke snapshot lokal bila offline).
+- Begitu hasil cluster di Google Sheets diperbarui dari Google Colab, tampilan KPI, grafik tren, plot PCA 2D, dan kartu strategi di https://project-sti-kelompok0.vercel.app/ langsung ikut terbarui tanpa perlu deploy ulang.
 
 ---
 
