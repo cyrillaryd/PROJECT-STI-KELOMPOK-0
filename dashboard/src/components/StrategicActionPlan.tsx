@@ -32,6 +32,36 @@ export const StrategicActionPlan: React.FC<StrategicActionPlanProps> = ({
   const activeCluster = CLUSTERS[activeSegment];
   const pillars = [playbook.marketing, playbook.pricing, playbook.operations];
 
+  const dynamicCategories = useMemo(() => {
+    const rows = allData.filter((d) => d.cluster === activeSegment);
+    if (rows.length === 0) return playbook.categories;
+    const byCategory = new Map<string, number[]>();
+    rows.forEach((d) => {
+      const yrs = byCategory.get(d.category) ?? [];
+      yrs.push(d.year);
+      byCategory.set(d.category, yrs);
+    });
+    return Array.from(byCategory.entries())
+      .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+      .map(([cat, yrs]) => {
+        const sorted = Array.from(new Set(yrs)).sort((a, b) => a - b);
+        const ranges: string[] = [];
+        let start = sorted[0];
+        let end = sorted[0];
+        for (let i = 1; i < sorted.length; i++) {
+          if (sorted[i] === end + 1) {
+            end = sorted[i];
+          } else {
+            ranges.push(start === end ? `${start}` : `${start}–${end}`);
+            start = sorted[i];
+            end = sorted[i];
+          }
+        }
+        ranges.push(start === end ? `${start}` : `${start}–${end}`);
+        return `${cat} (${ranges.join(', ')})`;
+      });
+  }, [allData, activeSegment, playbook.categories]);
+
   return (
     <section
       role="tabpanel"
@@ -180,7 +210,7 @@ export const StrategicActionPlan: React.FC<StrategicActionPlanProps> = ({
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-mono-sm text-on-surface-variant">
-              {playbook.categories.length} penugasan kategori di {activeCluster.shortName}
+              {dynamicCategories.length} penugasan kategori di {activeCluster.shortName}
             </span>
             <button
               type="button"
@@ -196,7 +226,7 @@ export const StrategicActionPlan: React.FC<StrategicActionPlanProps> = ({
         </header>
 
         <div className="flex flex-wrap items-center gap-2.5 mb-4">
-          {playbook.categories.map((cat) => (
+          {dynamicCategories.map((cat) => (
             <span
               key={cat}
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full ${activeCluster.tintClass} ${activeCluster.textClass} border border-outline-variant font-label text-label-lg`}
