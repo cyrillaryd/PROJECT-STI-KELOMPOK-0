@@ -1,95 +1,80 @@
-# Dasbor Klasterisasi E-Commerce Strategis (2020–2024) — Project STI Kelompok 0
+# 📊 Strategic E-Commerce Clustering Dashboard (2020–2024)
+**Final Exam Project — `IT255102` Sistem dan Teknologi Informasi (A)**
 
-[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Vercel-000000?logo=vercel)](https://project-sti-kelompok0.vercel.app/)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ChTXA1PkwbQe0ijPYEeypssXMq35Pqqb?usp=sharing)
-[![Project Management](https://img.shields.io/badge/Project%20Management-Miro%20Board-FFD02F?logo=miro&logoColor=black)](https://miro.com/app/board/uXjVEGf667k=/?share_link_id=306611521155)
-[![Data Hasil Cluster](https://img.shields.io/badge/Data%20Cluster-Google%20Sheets-34A853?logo=googlesheets&logoColor=white)](https://docs.google.com/spreadsheets/d/1mJquE4jiRNQF1cacqekqMwz58WEZefT9dequOwY8AvI/edit?usp=sharing)
+[[https://img.shields.io/badge/Live_Dashboard-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white]](https://project-sti-kelompok0.vercel.app/)
+[[https://img.shields.io/badge/Notebook-Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white]](https://colab.research.google.com/drive/1ChTXA1PkwbQe0ijPYEeypssXMq35Pqqb?usp=sharing)
+[[https://img.shields.io/badge/Dataset-Google_Sheets-34A853?style=for-the-badge&logo=googlesheets&logoColor=white]](https://docs.google.com/spreadsheets/d/1mJquE4jiRNQF1cacqekqMwz58WEZefT9dequOwY8AvI/edit?usp=sharing)
+[[https://img.shields.io/badge/Project_Board-Miro-FFD02F?style=for-the-badge&logo=miro&logoColor=black]](https://miro.com/app/board/uXjVEGf667k=/?share_link_id=306611521155)
 
-Repositori terpadu **Project STI — Kelompok 0** untuk proyek analitik strategis pasar e-commerce (2020–2024) berbasis **K-Means Clustering (`k = 4`)**, **Principal Component Analysis (PCA 2D)**, dan **Dashboard Interaktif AI Studio + Gemini 2.5 Flash** yang telah dideploy ke Vercel.
+*Segmentasi pasar e-commerce (13 kategori produk, 2020–2024) berbasis **CRISP-DM**, **K-Means Clustering (k = 4)**, dan **PCA 2D**, terintegrasi langsung dengan dashboard analitik interaktif.*
+
+</div>
 
 ---
 
-## Tautan Resmi Proyek (Quick Access)
+## 👥 Tim Penyusun — Kelompok 0
+
+| No | Nama Lengkap | NRP |
+| :---: | :--- | :---: |
+| 1 | **Cyrilla Reyda Irvandy** | `6032261080` |
+| 2 | **Aulya Yusnia Yuliawan** | `6032261003` |
+| 3 | **Achmad Churum Aqsa** | `6032261060` |
+
+---
+
+## 🔗 Akses Cepat Proyek
 
 | Komponen | Platform | Tautan |
 | :--- | :--- | :--- |
-| **Live Dashboard** | Vercel | https://project-sti-kelompok0.vercel.app/ |
-| **Notebook Analisis & Clustering** | Google Colab | https://colab.research.google.com/drive/1ChTXA1PkwbQe0ijPYEeypssXMq35Pqqb?usp=sharing |
-| **Data Raw (2020–2024)** | Google Drive | https://drive.google.com/file/d/1mUxFreSp1Z-006i3nQFg5Lb3QlQYOVwu/view?usp=drive_link |
-| **Data Hasil Cluster & Strategi** | Google Sheets | https://docs.google.com/spreadsheets/d/1mJquE4jiRNQF1cacqekqMwz58WEZefT9dequOwY8AvI/edit?usp=sharing |
-| **Project Management Board** | Miro | https://miro.com/app/board/uXjVEGf667k=/?share_link_id=306611521155 |
+| **Live Dashboard** | Vercel (React + Vite + Gemini AI) | [project-sti-kelompok0.vercel.app](https://project-sti-kelompok0.vercel.app/) |
+| **Notebook Analisis (CRISP-DM)** | Google Colab | [Buka Notebook Colab](https://colab.research.google.com/drive/1ChTXA1PkwbQe0ijPYEeypssXMq35Pqqb?usp=sharing) |
+| **Data Mentah / Raw (2020–2024)** | Google Drive / Sheets | [Buka Data Raw](https://docs.google.com/spreadsheets/d/1oZxhTvLvHqGLjTyz3Cc0coWwvSBduUxw/edit?usp=drive_link&ouid=115737626193285731787&rtpof=true&sd=true) |
+| **Data Bersih / Clean Data (2020–2024)** | Google Drive | [Buka Clean Data](https://drive.google.com/file/d/1mUxFreSp1Z-006i3nQFg5Lb3QlQYOVwu/view?usp=drive_link) |
+| **Data Hasil Klaster & Strategi** | Google Sheets (Live Sync) | [Buka Google Sheets](https://docs.google.com/spreadsheets/d/1mJquE4jiRNQF1cacqekqMwz58WEZefT9dequOwY8AvI/edit?usp=sharing) |
+| **Manajemen Proyek & Sprint** | Miro | [Buka Miro Board](https://miro.com/app/board/uXjVEGf667k=/?share_link_id=306611521155) |
 
 ---
 
-## Arsitektur Alur Kerja (CRISP-DM End-to-End)
+## 📌 Ringkasan Data & Temuan Utama
 
-```mermaid
-flowchart LR
-    A["Data Raw<br/>(65 Observasi, 13 Kategori, 2020-2024)"] --> B["Google Colab<br/>StandardScaler + K-Means (k=4) + PCA 2D"]
-    B --> C["Data Hasil Cluster<br/>(Google Sheets + CSV/XLSX)"]
-    C --> D["Dashboard AI Studio<br/>React + Vite + TypeScript + Gemini API"]
-    D --> E["Live Production<br/>project-sti-kelompok0.vercel.app"]
-    F["Project Management<br/>Miro Board + Docs"] -. Governance .-> B
-    F -. Governance .-> D
-```
+- **Cakupan Data:** `65` observasi dari `13` kategori produk e-commerce selama periode **2020–2024**.
+- **Metrik Agregat:** Total Pendapatan **`$144.28B`** · Rata-rata Pertumbuhan **`19.96%`** · Rata-rata ARPU **`$132.22`** · Rata-rata Penetrasi **`12.08%`**.
+- **Alur Integrasi (*Live Sync*):** Pembaruan pada Google Sheets otomatis disinkronkan ke dashboard Vercel melalui `dashboard/api/sheet-data.ts` (dengan cache 60 detik di Vercel Edge dan *fallback* snapshot lokal saat offline).
+
+### 🎯 Profil 4 Segmen Pasar (K-Means `k = 4`)
+
+| Klaster | Segmen Pasar | Karakteristik & Fokus Strategi |
+| :---: | :--- | :--- |
+| **0** | **Segmen 1 — Pilar Utama Pendapatan** | Retensi pelanggan loyal, *cross-sell* harian, dan *micro-fulfillment* Tier-1 |
+| **1** | **Segmen 2 — Pasar Berkembang Stabil** | Edukasi konten, paket *starter-kit* bundel, dan ekspansi penetrasi Tier-2/suburban |
+| **2** | **Segmen 3 — Niche Daya Beli Tinggi & Tumbuh Cepat** | Pembiayaan cicilan 0%, proteksi layanan premium, dan pengiriman ekstra aman (*white-glove*) |
+| **3** | **Segmen 4 — Pasar Massal Penetrasi Tinggi** | *Auto-replenishment*, minimum belanja gratis ongkir, dan otomatisasi pengiriman massal |
 
 ---
 
-## Struktur Repositori
+## 🗂️ Struktur Repositori
 
 ```text
-project-sti-kelompok0/
-├── README.md                                          # Dokumentasi utama & tautan lintas platform
+PROJECT-STI-KELOMPOK-0/
+├── README.md                              # Dokumentasi utama & tautan lintas platform
 ├── data/
-│   ├── README.md                                      # Kamus data & tautan sumber cloud
-│   ├── raw/
-│   │   └── ecommerce_raw_2020_2024.csv                # Data mentah (65 baris × 9 kolom)
-│   └── processed/
-│       ├── hasil_clustering_strategic_ecommerce_2020_2024.csv
-│       └── hasil_clustering_strategic_ecommerce_2020_2024.xlsx
+│   ├── README.md                          # Kamus data
+│   ├── raw/ecommerce_raw_2020_2024.csv    # Dataset mentah (2020–2024)
+│   └── processed/                         # Hasil klastering (.csv & .xlsx)
 ├── notebooks/
-│   └── ecommerce_clustering_kmeans_pca.ipynb          # Mirror notebook Colab (CRISP-DM)
-├── dashboard/                                         # Aplikasi Web React + Vite + Vercel Serverless
-│   ├── api/analyze.ts                                 # Vercel Serverless Gemini 2.5 Flash endpoint
-│   ├── src/                                           # Komponen UI, grafik SVG, dataset, & AI drawer
-│   ├── vercel.json                                    # Konfigurasi deployment Vercel
-│   └── package.json
-└── docs/
-    └── project-management/
-        ├── 01-project-charter.md                      # Piagam proyek, tujuan, & kriteria sukses
-        ├── 02-wbs-and-timeline.md                     # WBS CRISP-DM, milestone, & jadwal
-        ├── 03-raci-and-team-roles.md                  # Matriks RACI & pembagian peran Kelompok 0
-        ├── 04-risk-register-and-mitigation.md         # Register risiko teknis, data, & operasional
-        └── 05-backlog-and-sprint-log.md               # Backlog Kanban & log verifikasi deliverable
+│   └── ecommerce_clustering_kmeans_pca.ipynb  # Mirror notebook Colab (CRISP-DM)
+├── dashboard/                             # Aplikasi Web React + Vite + Vercel Serverless
+│   ├── api/                               # Serverless endpoints (analyze.ts, sheet-data.ts)
+│   └── src/                               # Komponen UI & layanan sinkronisasi data
+└── docs/project-management/               # Charter, WBS, RACI, Risk Register, Backlog & Sprint
 ```
 
 ---
 
-## Ringkasan 4 Segmen Pasar (Hasil K-Means `k = 4`)
-
-| Klaster | Nama Segmen | Fokus Strategis Utama |
-| :--- | :--- | :--- |
-| **Klaster 0** | **Segmen 1 — Pemimpin Pasar Utama** | Retensi pelanggan loyal, cross-sell harian, micro-fulfillment Tier-1 |
-| **Klaster 1** | **Segmen 2 — Berkembang Stabil** | Edukasi konten, bundel starter-kit, ekspansi penetrasi suburban/Tier-2 |
-| **Klaster 2** | **Segmen 3 — ARPU Tinggi & Pertumbuhan Cepat** | Pembiayaan 0%, proteksi layanan premium, pengiriman white-glove |
-| **Klaster 3** | **Segmen 4 — Penetrasi Tinggi, ARPU Rendah** | Auto-replenishment, batas minimum belanja gratis ongkir, otomatisasi parcel |
-
----
-
-## Live Sync Google Sheets → Dashboard Vercel
-
-Dashboard ini terhubung langsung ke **Google Sheets Hasil Cluster** melalui `dashboard/api/sheet-data.ts` dan `dashboard/src/services/sheetDataService.ts`:
-- Setiap kali dashboard dibuka atau tombol **Sheets Live / Sinkronkan** diklik, aplikasi otomatis mengambil data CSV terbaru dari Google Sheets Hasil Cluster (cache 60 detik di Vercel Edge, dengan fallback ke snapshot lokal bila offline).
-- Begitu hasil cluster di Google Sheets diperbarui dari Google Colab, tampilan KPI, grafik tren, plot PCA 2D, dan kartu strategi di https://project-sti-kelompok0.vercel.app/ langsung ikut terbarui tanpa perlu deploy ulang.
-
----
-
-## Menjalankan Dashboard Secara Lokal
+## 💻 Menjalankan Dashboard Secara Lokal
 
 ```bash
 cd dashboard
 npm install
 npm run dev
 ```
-
-Untuk deployment Vercel dengan fitur **Analis AI** di sisi server, atur environment variable `GEMINI_API_KEY` di **Vercel Dashboard → Project Settings → Environment Variables**.
