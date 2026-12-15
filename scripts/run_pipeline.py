@@ -22,7 +22,7 @@ from sklearn.decomposition import PCA
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 
-TARGET_YEARS = [2020, 2021, 2022, 2023, 2024]
+TARGET_YEARS = [2020, 2021, 2022, 2023, 2024, 2025]
 FEATURES = [
     "Revenue_Billion_USD",
     "Revenue_Growth_Pct",
