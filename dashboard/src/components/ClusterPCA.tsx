@@ -230,7 +230,7 @@ export const ClusterPCA: React.FC<ClusterPCAProps> = ({
                 fontSize={12}
                 fontWeight={600}
               >
-                PCA_1 (Faktor Pendapatan &amp; Skala)
+                PCA_1 (Volume &amp; Jangkauan Pembeli)
               </text>
               <text
                 x={14}
@@ -241,7 +241,7 @@ export const ClusterPCA: React.FC<ClusterPCAProps> = ({
                 fontWeight={600}
                 transform={`rotate(-90 14 ${pcaPad.top + pcaPlotH / 2})`}
               >
-                PCA_2 (Penetrasi vs. ARPU)
+                PCA_2 (Nilai Pasar &amp; Daya Beli)
               </text>
 
               {/* Data Points */}
