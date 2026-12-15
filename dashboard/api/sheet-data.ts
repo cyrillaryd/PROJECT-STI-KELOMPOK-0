@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-const DEFAULT_SHEET_CSV_URL =
-  'https://docs.google.com/spreadsheets/d/1mJquE4jiRNQF1cacqekqMwz58WEZefT9dequOwY8AvI/export?format=csv';
+const DEFAULT_GITHUB_CSV_URL =
+  'https://raw.githubusercontent.com/cyrillaryd/PROJECT-STI-KELOMPOK-0/main/data/processed/hasil_clustering_strategic_ecommerce_2020_2024.csv';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
@@ -9,7 +9,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
-  const csvUrl = process.env.GOOGLE_SHEET_CSV_URL || DEFAULT_SHEET_CSV_URL;
+  const csvUrl = process.env.GITHUB_PROCESSED_CSV_URL || DEFAULT_GITHUB_CSV_URL;
 
   try {
     const upstream = await fetch(csvUrl, {
@@ -21,7 +21,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (!upstream.ok) {
       return res.status(502).json({
-        error: `Gagal mengambil data Google Sheets (HTTP ${upstream.status})`,
+        error: `Gagal mengambil data GitHub (HTTP ${upstream.status})`,
       });
     }
 
@@ -30,7 +30,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
     return res.status(200).send(csvText);
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Gagal terhubung ke Google Sheets.';
+    const message = err instanceof Error ? err.message : 'Gagal terhubung ke GitHub.';
     return res.status(502).json({ error: message });
   }
 }
