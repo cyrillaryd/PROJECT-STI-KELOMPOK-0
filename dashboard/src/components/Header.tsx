@@ -89,6 +89,33 @@ export const Header: React.FC<HeaderProps> = ({
               })}
             </nav>
 
+            {/* Quick Links: Colab & GitHub */}
+            <a
+              href="https://colab.research.google.com/github/cyrillaryd/PROJECT-STI-KELOMPOK-0/blob/main/notebooks/ecommerce_clustering_kmeans_pca.ipynb"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Buka Notebook Analisis di Google Colab"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-subtle text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-outline-variant/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+            >
+              <span className="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">
+                terminal
+              </span>
+              <span>Colab</span>
+            </a>
+
+            <a
+              href="https://github.com/cyrillaryd/PROJECT-STI-KELOMPOK-0"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Buka Repositori GitHub"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-subtle text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-outline-variant/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+            >
+              <span className="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">
+                code
+              </span>
+              <span>GitHub</span>
+            </a>
+
             {/* Gemini AI Analyst Trigger */}
             <button
               type="button"
