@@ -1,6 +1,6 @@
 import type { CategoryMeta, ClusterId, ClusterMeta, Observation, StrategyPlaybook } from '../types';
 
-export const YEARS = [2020, 2021, 2022, 2023, 2024] as const;
+export const YEARS = [2020, 2021, 2022, 2023, 2024, 2025] as const;
 
 export const CLUSTERS: Record<ClusterId, ClusterMeta> = {
   0: {
