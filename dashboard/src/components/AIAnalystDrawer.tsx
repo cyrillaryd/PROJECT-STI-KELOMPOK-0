@@ -18,7 +18,7 @@ interface AIAnalystDrawerProps {
 
 const QUICK_PROMPTS = [
   'Buat ringkasan eksekutif dari filter data saat ini beserta 3 rekomendasi prioritas.',
-  'Bandingkan potensi profitabilitas Segmen 3 (ARPU Tinggi) vs Segmen 1 (Pemimpin Pasar).',
+  'Bandingkan potensi profitabilitas Segmen 1 (Niche Daya Beli Tinggi) vs Segmen 3 (Pilar Utama Pendapatan).',
   'Kategori mana yang paling berpeluang naik kelas ke Segmen 1 pada 2025?',
   'Bagaimana strategi menaikkan ARPU di Segmen 4 tanpa mengorbankan penetrasi?',
 ];
