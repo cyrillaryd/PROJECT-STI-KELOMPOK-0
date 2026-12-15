@@ -54,7 +54,9 @@ project-sti-kelompok0/
 ├── data/
 │   ├── README.md                                      # Kamus data & tautan sumber cloud
 │   ├── raw/
-│   │   └── ecommerce_raw_2020_2024.csv                # Data mentah (65 baris × 9 kolom)
+│   │   └── raw_data_ecommerce_worldwide_USD_en.xlsx   # Data mentah Statista (7 sheet)
+│   ├── clean/
+│   │   └── ecommerce_clean_2020_2024.csv            # Data bersih (65 baris × 9 kolom)
 │   └── processed/
 │       ├── hasil_clustering_strategic_ecommerce_2020_2024.csv
 │       └── hasil_clustering_strategic_ecommerce_2020_2024.xlsx
