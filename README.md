@@ -5,7 +5,7 @@
 [![Project Management](https://img.shields.io/badge/Project%20Management-Miro%20Board-FFD02F?logo=miro&logoColor=black)](https://miro.com/app/board/uXjVEGf667k=/?share_link_id=306611521155)
 [![Data Hasil Cluster](https://img.shields.io/badge/Data%20Cluster-Google%20Sheets-34A853?logo=googlesheets&logoColor=white)](https://docs.google.com/spreadsheets/d/1mJquE4jiRNQF1cacqekqMwz58WEZefT9dequOwY8AvI/edit?usp=sharing)
 
-Repositori terpadu **Project STI — Kelompok 0** (*Final Exam Project* mata kuliah **IT255102 — Sistem dan Teknologi Informasi (A)**) untuk proyek analitik strategis pasar e-commerce (2020–2024) berbasis **K-Means Clustering (`k = 4`)**, **Principal Component Analysis (PCA 2D)**, dan **Dashboard Interaktif AI Studio + Gemini 2.5 Flash** yang telah dideploy ke Vercel.
+Repositori **Project STI — Kelompok 0** (*Final Exam Project* mata kuliah **IT255102 — Sistem dan Teknologi Informasi (A)**) untuk proyek analitik strategis pasar e-commerce (2020–2024) berbasis **K-Means Clustering (`k = 4`)**, **Principal Component Analysis (PCA 2D)**, dan **Dashboard Interaktif AI Studio + Gemini 2.5 Flash** yang telah dideploy ke Vercel.
 
 ---
 
