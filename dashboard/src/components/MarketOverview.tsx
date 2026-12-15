@@ -155,7 +155,7 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
               ${kpis.totalRev.toFixed(2)}B
             </p>
             <p className="font-body text-body-sm text-on-surface-variant mt-1 tabular-nums">
-              {kpis.count} observasi (2020–2024)
+              {kpis.count} observasi (kumulatif 2020–2024)
             </p>
           </div>
         </article>
@@ -199,7 +199,7 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
               ${kpis.avgArpu.toFixed(2)}
             </p>
             <p className="font-body text-body-sm text-on-surface-variant mt-1">
-              Pendapatan tahunan per pengguna
+              Rata-rata ARPU antar kategori (tak berbobot)
             </p>
           </div>
         </article>
