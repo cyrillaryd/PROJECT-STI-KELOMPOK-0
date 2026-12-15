@@ -8,10 +8,11 @@ exports both clean and processed datasets (CSV & XLSX).
 
 from __future__ import annotations
 
+import csv
 import glob
 import os
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import openpyxl
@@ -96,38 +97,42 @@ SEGMENT_META: Dict[int, Dict[str, str]] = {
 SKIP_LABELS = {"total", "most recent update:", "sources", "notes", ""}
 
 
-def find_raw_workbook(raw_dir: Path) -> Path:
-    """Locate the primary Statista Excel workbook in ``data/raw``."""
-    candidates = sorted(glob.glob(str(raw_dir / "*.xlsx")))
+def find_raw_source(raw_dir: Path) -> Path:
+    """Locate the primary Statista raw file (.csv or .xlsx) in ``data/raw``."""
+    candidates = sorted(
+        glob.glob(str(raw_dir / "*.csv")) + glob.glob(str(raw_dir / "*.xlsx"))
+    )
     if not candidates:
-        raise FileNotFoundError(f"Tidak ditemukan file .xlsx di {raw_dir}")
+        raise FileNotFoundError(f"Tidak ditemukan file .csv atau .xlsx di {raw_dir}")
     for path in candidates:
         if "indonesia" in os.path.basename(path).lower():
             return Path(path)
     return Path(candidates[0])
 
 
-def parse_statista_section(
-    ws: openpyxl.worksheet.worksheet.Worksheet,
+def parse_statista_rows(
+    rows: Sequence[Sequence[object]],
     header_prefix: str,
     years: List[int],
-) -> Dict[Tuple[str, int], float]:
-    """Extract a category x year table from a Statista worksheet section."""
-    rows = list(ws.iter_rows(values_only=True))
+    optional: bool = False,
+) -> Optional[Dict[Tuple[str, int], float]]:
+    """Extract a category x year table from Statista rows."""
     start_idx = None
     for idx, row in enumerate(rows):
-        first_cell = str(row[0] or "").strip().lower()
+        first_cell = str(row[0] if row else "" or "").strip().lower()
         if first_cell.startswith(header_prefix.lower()):
             start_idx = idx
             break
 
     if start_idx is None:
-        raise ValueError(f"Bagian '{header_prefix}' tidak ditemukan di sheet '{ws.title}'")
+        if optional:
+            return None
+        raise ValueError(f"Bagian '{header_prefix}' tidak ditemukan.")
 
     year_row = rows[start_idx + 1]
     year_col_map: Dict[int, int] = {}
     for col_idx, val in enumerate(year_row):
-        if val is None:
+        if val is None or str(val).strip() == "":
             continue
         try:
             y = int(float(str(val).strip()))
@@ -138,8 +143,8 @@ def parse_statista_section(
 
     result: Dict[Tuple[str, int], float] = {}
     for row in rows[start_idx + 2 :]:
-        label = str(row[0] or "").strip()
-        if label.lower() in SKIP_LABELS:
+        label = str(row[0] if row else "" or "").strip()
+        if label.lower() in SKIP_LABELS or label.lower() == "average":
             if label.lower().startswith("most recent update"):
                 break
             continue
@@ -147,21 +152,28 @@ def parse_statista_section(
             break
         for y, col_idx in year_col_map.items():
             raw_val = row[col_idx] if col_idx < len(row) else None
-            if raw_val is not None and raw_val != "":
+            if raw_val is not None and str(raw_val).strip() != "":
                 result[(label, y)] = float(raw_val)
     return result
 
 
-def clean_statista_workbook(xlsx_path: Path, years: List[int] = TARGET_YEARS) -> pd.DataFrame:
-    """Parse and clean Statista Excel sheets into the standard 9-column DataFrame."""
-    wb = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True)
-    ws_rev = wb["Revenue"]
-    ws_buy = wb["Buyers"]
+def clean_statista_source(raw_path: Path, years: List[int] = TARGET_YEARS) -> pd.DataFrame:
+    """Parse and clean Statista CSV or Excel into the standard 9-column DataFrame."""
+    if raw_path.suffix.lower() == ".csv":
+        with open(raw_path, "r", encoding="utf-8-sig", newline="") as f:
+            all_rows = list(csv.reader(f))
+        rev_rows = all_rows
+        buy_rows = all_rows
+    else:
+        wb = openpyxl.load_workbook(raw_path, read_only=True, data_only=True)
+        rev_rows = list(wb["Revenue"].iter_rows(values_only=True))
+        buy_rows = list(wb["Buyers"].iter_rows(values_only=True))
 
-    revenue = parse_statista_section(ws_rev, "REVENUE in", years)
-    growth = parse_statista_section(ws_rev, "REVENUE CHANGE", years)
-    buyers = parse_statista_section(ws_buy, "BUYERS in", years)
-    penetration = parse_statista_section(ws_buy, "PENETRATION RATE", years)
+    revenue = parse_statista_rows(rev_rows, "REVENUE in", years) or {}
+    growth = parse_statista_rows(rev_rows, "REVENUE CHANGE", years) or {}
+    arpu_map = parse_statista_rows(rev_rows, "AVERAGE REVENUE PER", years, optional=True)
+    buyers = parse_statista_rows(buy_rows, "BUYERS in", years) or {}
+    penetration = parse_statista_rows(buy_rows, "PENETRATION RATE", years) or {}
 
     categories = sorted({cat for (cat, _) in revenue.keys()})
     records = []
@@ -173,7 +185,11 @@ def clean_statista_workbook(xlsx_path: Path, years: List[int] = TARGET_YEARS) ->
             pen = penetration.get((cat, y))
             if None in (rev, gr, buy, pen) or buy == 0:
                 continue
-            arpu = round((rev * 1000.0) / buy, 2)
+            arpu = (
+                round(arpu_map[(cat, y)], 2)
+                if arpu_map and (cat, y) in arpu_map
+                else round((rev * 1000.0) / buy, 2)
+            )
             records.append(
                 {
                     "Kategori_Produk": cat,
@@ -257,10 +273,10 @@ def run_clustering_and_pca(df: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
-    raw_path = find_raw_workbook(repo_root / "data" / "raw")
+    raw_path = find_raw_source(repo_root / "data" / "raw")
     print(f"Memproses data raw: {raw_path.name}")
 
-    df_clean = clean_statista_workbook(raw_path)
+    df_clean = clean_statista_source(raw_path)
     clean_csv = repo_root / "data" / "clean" / "ecommerce_clean_2020_2024.csv"
     clean_csv.parent.mkdir(parents=True, exist_ok=True)
     df_clean.to_csv(clean_csv, index=False)
