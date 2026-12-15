@@ -1,7 +1,7 @@
 import type { ClusterId, Observation } from '../types';
 
-export const GOOGLE_SHEET_CSV_URL =
-  'https://docs.google.com/spreadsheets/d/1mJquE4jiRNQF1cacqekqMwz58WEZefT9dequOwY8AvI/export?format=csv';
+export const GITHUB_PROCESSED_CSV_URL =
+  'https://raw.githubusercontent.com/cyrillaryd/PROJECT-STI-KELOMPOK-0/main/data/processed/hasil_clustering_strategic_ecommerce_2020_2024.csv';
 
 /**
  * RFC-4180 CSV parser that handles quoted fields containing commas or escaped quotes.
@@ -130,15 +130,15 @@ export async function fetchLiveSheetData(): Promise<{
     // Fall through to direct Google Sheets CSV fetch (e.g. local vite dev)
   }
 
-  // 2. Direct Google Sheets CSV export fallback
-  const directRes = await fetch(GOOGLE_SHEET_CSV_URL, { cache: 'no-store' });
+  // 2. Direct GitHub Raw CSV fallback
+  const directRes = await fetch(GITHUB_PROCESSED_CSV_URL, { cache: 'no-store' });
   if (!directRes.ok) {
     throw new Error(`HTTP ${directRes.status}`);
   }
   const csvText = await directRes.text();
   const parsed = parseSheetCsvToObservations(csvText);
   if (parsed.length === 0) {
-    throw new Error('Format CSV Google Sheets tidak valid atau kosong.');
+    throw new Error('Format CSV GitHub tidak valid atau kosong.');
   }
   return { observations: parsed, source: 'sheets-direct' };
 }
