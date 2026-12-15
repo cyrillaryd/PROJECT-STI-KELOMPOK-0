@@ -38,7 +38,9 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
 
   // Stacked Revenue Trend calculations
   const trendData = useMemo(() => {
-    const yearTotals = YEARS.map((yr) => {
+    const yearsInData = Array.from(new Set(data.map((d) => d.year))).sort((a, b) => a - b);
+    const activeYears = yearsInData.length > 0 ? yearsInData : [...YEARS];
+    const yearTotals = activeYears.map((yr) => {
       const rows = data.filter((d) => d.year === yr);
       const total = rows.reduce((s, d) => s + d.revenue, 0);
       return { year: yr, total, rows };
