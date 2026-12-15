@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'data/raw/**'
+      - 'scripts/run_pipeline.py'
   workflow_dispatch:
 
 permissions:
