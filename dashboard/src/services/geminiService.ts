@@ -131,7 +131,7 @@ export async function askGeminiAnalyst(
 
   const ai = new GoogleGenAI({ apiKey: clientApiKey });
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.5-flash',
     contents: `${context}\n\nPERTANYAAN PENGGUNA:\n${prompt}`,
     config: {
       systemInstruction:
