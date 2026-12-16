@@ -1,32 +1,37 @@
-# Katalog Dataset — E-Commerce Strategis (2020–2024)
+# Dokumentasi Dataset — Project STI Kelompok 0
 
-## Sumber Cloud Resmi
-- **Data Raw (2020–2024) (Google Sheets):** https://docs.google.com/spreadsheets/d/1oZxhTvLvHqGLjTyz3Cc0coWwvSBduUxw/edit?usp=drive_link&ouid=115737626193285731787&rtpof=true&sd=true
-- **Data Bersih / Clean Data (2020–2024) (Google Drive):** https://drive.google.com/file/d/1mUxFreSp1Z-006i3nQFg5Lb3QlQYOVwu/view?usp=drive_link
-- **Data Hasil Cluster (Google Sheets):** https://docs.google.com/spreadsheets/d/1mJquE4jiRNQF1cacqekqMwz58WEZefT9dequOwY8AvI/edit?usp=sharing
+Folder `data/` menyimpan seluruh dataset untuk analisis segmentasi pasar *e-commerce* Indonesia (**2020–2024**) yang dikelola secara otomatis oleh pipeline **GitHub Actions** (`.github/workflows/auto-update-clustering.yml` → `scripts/run_pipeline.py`).
+
+---
 
 ## Berkas Lokal di Repositori
-1. `raw/raw_data_ecommerce_worldwide_USD_en.xlsx` — Workbook Excel mentah asli dari Statista Market Insights (7 sheet: `Intro`, `Revenue`, `Key Players`, `Sales Channels`, `Buyers`, `Global Comparison`, `Key Market Indicators`).
-2. `clean/ecommerce_clean_2020_2024.csv` — Dataset bersih hasil prapemrosesan: 65 observasi (13 kategori produk × 5 tahun: 2020–2024) berisi 9 kolom input sebelum klasterisasi.
-3. `processed/hasil_clustering_strategic_ecommerce_2020_2024.csv` — 65 observasi lengkap dengan hasil klasterisasi K-Means (`Cluster`, `Segmen_Pasar`), proyeksi `PCA_1` & `PCA_2`, serta 3 pilar rekomendasi strategi bisnis.
-4. `processed/hasil_clustering_strategic_ecommerce_2020_2024.xlsx` — Workbook Excel sumber hasil klasterisasi.
 
-## Kamus Data (Data Dictionary)
-
-| Kolom | Tipe | Deskripsi |
+| Folder & Berkas | Deskripsi | Sumber / Pembaruan |
 | :--- | :--- | :--- |
-| `ID_Observasi` | Integer | Nomor urut observasi (1–65) |
-| `Kategori_Produk` | String | Nama salah satu dari 13 kategori produk e-commerce |
-| `Tahun` | Integer | Tahun pengamatan (2020–2024) |
-| `Periode` | String | Label periode (`Aktual (2020-2024)`) |
-| `Revenue_Billion_USD` | Float | Total pendapatan tahunan kategori dalam miliar USD ($B) |
-| `Revenue_Growth_Pct` | Float | Laju pertumbuhan pendapatan tahunan YoY (%) |
-| `ARPU_USD` | Float | *Average Revenue Per User* tahunan dalam USD ($) |
-| `Buyers_Million` | Float | Jumlah pembeli aktif dalam juta pengguna |
-| `Penetration_Pct` | Float | Tingkat penetrasi pasar (%) |
-| `Cluster` | Integer | Label klaster K-Means (`0`, `1`, `2`, `3`) |
-| `Segmen_Pasar` | String | Nama interpretasi bisnis untuk setiap klaster |
-| `PCA_1`, `PCA_2` | Float | Koordinat proyeksi Principal Component Analysis 2D |
-| `Fokus_Pemasaran` | String | Rekomendasi strategi akuisisi & retensi pelanggan |
-| `Strategi_Harga_Promosi` | String | Rekomendasi optimasi margin, bundel, & promosi |
-| `Strategi_Operasional_Logistik` | String | Rekomendasi rantai pasok, pemenuhan, & pengiriman |
+| `raw/raw_data_ecommerce_indonesia_USD_en.csv` | Data mentah ekspor **Statista Market Insights: eCommerce Indonesia** (cakupan `2017–2031`, format multi-bagian: *Revenue*, *Revenue Change*, *ARPB*, *Buyers*, *Penetration Rate*). | Sumber utama Statista Indonesia (input untuk `scripts/run_pipeline.py` dan Google Colab). |
+| `clean/ecommerce_clean_2020_2024.csv` | Dataset panel bersih periode **2020–2024** (`65` baris observasi = `13` kategori produk × `5` tahun, `9` kolom). | Dihasilkan otomatis oleh `scripts/run_pipeline.py` (dan Colab). |
+| `processed/hasil_clustering_strategic_ecommerce_2020_2024.csv` | Hasil klasterisasi K-Means (`k = 4`), koordinat **PCA 2D** (`PCA_1`, `PCA_2`), label `Segmen_Pasar`, dan 3 kolom rekomendasi strategis (*Marketing*, *Pricing/Promo*, *Operations/Logistics*). | Dihasilkan otomatis oleh `scripts/run_pipeline.py` & menjadi sumber **`GitHub Live`** untuk Dashboard Vercel. |
+| `processed/hasil_clustering_strategic_ecommerce_2020_2024.xlsx` | Versi Excel (`.xlsx`, sheet `Data_Hasil_Clustering`) dari hasil klasterisasi dan matriks strategis. | Dihasilkan otomatis oleh `scripts/run_pipeline.py`. |
+
+---
+
+## Kamus Variabel (`ecommerce_clean_2020_2024.csv`)
+
+| Nama Kolom | Tipe | Deskripsi |
+| :--- | :--- | :--- |
+| `ID_Observasi` | Integer | Nomor urut unik observasi (`1–65`). |
+| `Kategori_Produk` | String | Nama `13` sub-sektor kategori produk *e-commerce* Indonesia. |
+| `Tahun` | Integer | Tahun observasi (`2020–2024`). |
+| `Periode` | String | Label cakupan waktu (`Aktual (2020-2024)`). |
+| `Revenue_Billion_USD` | Float | Estimasi pendapatan penjualan ritel **B2C barang fisik** dalam miliar USD (termasuk PPN/VAT, tidak termasuk C2C/B2B/reCommerce; bukan GMV platform). |
+| `Revenue_Growth_Pct` | Float | Laju pertumbuhan pendapatan tahunan (*YoY*) dalam persen (`%`). |
+| `ARPU_USD` | Float | *Average Revenue per Buyer* (*ARPB*) tahunan dalam USD. |
+| `Buyers_Million` | Float | Jumlah pembeli aktif dalam juta pengguna. |
+| `Penetration_Pct` | Float | Persentase pembeli aktif dari **jumlah pengguna internet** di Indonesia sesuai definisi Statista (`%`). |
+
+---
+
+## Otomasi & Sinkronisasi
+
+1. Setiap kali `data/raw/raw_data_ecommerce_indonesia_USD_en.csv` atau `scripts/run_pipeline.py` diperbarui di branch `main`, workflow `.github/workflows/auto-update-clustering.yml` otomatis memperbarui `data/clean/` dan `data/processed/`.
+2. Aplikasi web di `dashboard/` menarik `data/processed/hasil_clustering_strategic_ecommerce_2020_2024.csv` secara langsung melalui endpoint `/api/sheet-data` (**GitHub Live**).
