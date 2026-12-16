@@ -1,4 +1,4 @@
-# Dasbor Klasterisasi E-Commerce Strategis (2020–2024) — Project STI Kelompok 0
+# Dashboard Klasterisasi E-Commerce (2020–2024) — Project STI Kelompok 0
 
 [![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Vercel-000000?logo=vercel)](https://project-sti-kelompok0.vercel.app/)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ChTXA1PkwbQe0ijPYEeypssXMq35Pqqb?usp=sharing)
