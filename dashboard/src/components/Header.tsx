@@ -18,9 +18,9 @@ interface HeaderProps {
 }
 
 const TABS: { id: PageId; label: string }[] = [
-  { id: 1, label: '1. Ringkasan Pasar' },
-  { id: 2, label: '2. Klaster & PCA' },
-  { id: 3, label: '3. Rencana Aksi Strategis' },
+  { id: 1, label: '1. Market Overview' },
+  { id: 2, label: '2. Segmentasi & PCA' },
+  { id: 3, label: '3. Action Plan' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
