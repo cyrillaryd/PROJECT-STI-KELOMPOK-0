@@ -19,7 +19,7 @@ interface AIAnalystDrawerProps {
 const QUICK_PROMPTS = [
   'Buat ringkasan eksekutif dari filter data saat ini beserta 3 rekomendasi prioritas.',
   'Bandingkan potensi profitabilitas Segmen 1 (Niche Daya Beli Tinggi) vs Segmen 3 (Pilar Utama Pendapatan).',
-  'Kategori mana yang paling berpeluang naik kelas ke Segmen 1 pada 2025?',
+  'Kategori mana yang paling berpeluang naik kelas ke Segmen 3 (Pilar Utama Pendapatan) pada 2025?',
   'Bagaimana strategi menaikkan ARPU di Segmen 4 tanpa mengorbankan penetrasi?',
 ];
 
@@ -35,7 +35,7 @@ export const AIAnalystDrawer: React.FC<AIAnalystDrawerProps> = ({
     {
       id: 'welcome',
       role: 'model',
-      text: 'Halo! Saya Analis Strategis AI berbasis Gemini 2.5 Flash. Saya membaca filter aktif dan 65 observasi klasterisasi K-Means & PCA di dasbor ini. Silakan pilih pertanyaan cepat atau ajukan pertanyaan bisnis Anda.',
+      text: 'Halo! Saya Analis Strategis AI berbasis Gemini 3.5 Flash. Saya membaca filter aktif dan 65 observasi klasterisasi K-Means & PCA di dasbor ini. Silakan pilih pertanyaan cepat atau ajukan pertanyaan bisnis Anda.',
       timestamp: 'Siap',
     },
   ]);
@@ -130,7 +130,7 @@ export const AIAnalystDrawer: React.FC<AIAnalystDrawerProps> = ({
                 Analis Strategis AI
               </h2>
               <p className="font-mono text-mono-sm text-on-surface-variant">
-                Gemini 2.5 Flash • {filteredData.length} obs aktif
+                Gemini 3.5 Flash • {filteredData.length} obs aktif
               </p>
             </div>
           </div>
