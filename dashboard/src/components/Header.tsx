@@ -50,10 +50,10 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
             <div>
               <h1 className="font-headline text-headline-lg text-on-surface tracking-tight text-balance">
-                Dasbor Klasterisasi E-Commerce Strategis (2020–2024)
+                E-Commerce Market Intelligence
               </h1>
               <p className="font-body text-body-sm text-on-surface-variant mt-0.5">
-                Klasterisasi K-Means &amp; Segmentasi Pasar PCA • 13 Kategori Produk
+                K-Means Clustering, PCA Segmentation &amp; AI Strategic Decision
               </p>
             </div>
           </div>
